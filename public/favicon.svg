@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="10" fill="#FCF8F3" stroke="#D8D4CF" stroke-width="2" />
+  <rect x="0" y="54" width="64" height="10" rx="0" fill="#08172D" />
+  <rect x="0" y="52" width="64" height="3" fill="#C81016" />
+  <text
+    x="50%"
+    y="37"
+    text-anchor="middle"
+    font-family="'Barlow Condensed', Impact, 'Arial Narrow', sans-serif"
+    font-weight="900"
+    font-style="italic"
+    font-size="30"
+    letter-spacing="-0.5"
+  >
+    <tspan fill="#08172D">S</tspan><tspan fill="#C81016">64</tspan>
+  </text>
+</svg>
