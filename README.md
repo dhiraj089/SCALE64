@@ -1,6 +1,9 @@
 # SCALE64
 
-**SCALE64** is a curated 1:64 diecast collectible car storefront built for the **Quickeee Engineering Assignment**. It delivers a complete five-screen shopping flow—Product Listing, Shopping Bag, Coupons, Checkout & Simulated Payment, and Order Confirmation—with real variant photography, persistent cart state, single-source pricing calculations, and responsive layouts from `360px` mobile to `1440px` desktop.
+**Live Demo:** https://scale64.vercel.app/  
+**Developer Portfolio:** https://dhirajjadhavportfolio.vercel.app/
+
+**SCALE64** is a curated 1:64 diecast collectible car storefront built for the **Quickeee Engineering Assignment**. It opens with a skippable seven-second animated SCALE64 intro (played once per browser session) and delivers a complete five-screen shopping flow—Product Listing, Shopping Bag, Coupons, Checkout & Simulated Payment, and Order Confirmation—with real variant photography, persistent cart state, single-source pricing calculations, and responsive layouts from `360px` mobile to `1440px` desktop.
 
 ---
 
@@ -225,5 +228,5 @@ All pricing calculations live in `src/utils/pricing.js` (`calculateOrderPricing`
 
 ## Developer
 
-**Dhiraj Jadhav**
-Made with ❤️ by Dhiraj Jadhav
+**[Dhiraj Jadhav](https://dhirajjadhavportfolio.vercel.app/)**  
+Made with ❤️ by [Dhiraj Jadhav](https://dhirajjadhavportfolio.vercel.app/)
