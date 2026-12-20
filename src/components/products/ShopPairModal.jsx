@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, ShoppingBag, X } from 'lucide-react';
 import { formatINR, getDiscountPercentage } from '../../utils/currency';
+import { getAvailableVariants } from '../../utils/productVariants';
 import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
 
@@ -98,7 +99,8 @@ export default function ShopPairModal({ isOpen, onClose, pairProducts }) {
         {/* Pair Cards */}
         <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {pairProducts.map((product) => {
-            const activeVariant = selectedVariants[product.id] || product.variants[0];
+            const variants = getAvailableVariants(product);
+            const activeVariant = selectedVariants[product.id] || variants[0];
             const discount = getDiscountPercentage(product.mrp, product.price);
             return (
               <div
@@ -107,9 +109,9 @@ export default function ShopPairModal({ isOpen, onClose, pairProducts }) {
               >
                 <div className="aspect-[4/3] bg-[#EAE8E4] overflow-hidden">
                   <img
-                    src={product.image}
-                    alt={`${product.name} 1:64 diecast model`}
-                    className="w-full h-full object-cover"
+                    src={activeVariant?.image || product.image}
+                    alt={`${product.name} in ${activeVariant?.name || 'Standard'} 1:64 diecast model`}
+                    className="w-full h-full object-cover transition-opacity duration-150"
                   />
                 </div>
                 <div className="p-3.5 flex-1 flex flex-col gap-2.5">
@@ -144,11 +146,13 @@ export default function ShopPairModal({ isOpen, onClose, pairProducts }) {
                       </span>
                     </p>
                     <div className="flex flex-wrap gap-2">
-                      {product.variants.map((variant) => {
-                        const isSelected = activeVariant?.name === variant.name;
+                      {variants.map((variant) => {
+                        const isSelected = activeVariant?.id
+                          ? activeVariant.id === variant.id
+                          : activeVariant?.name === variant.name;
                         return (
                           <button
-                            key={variant.name}
+                            key={variant.id || variant.name}
                             type="button"
                             onClick={() => handleSelectVariant(product.id, variant)}
                             aria-label={`Select ${variant.name} for ${product.name}`}

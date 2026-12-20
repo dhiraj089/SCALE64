@@ -2,12 +2,15 @@ import { useEffect, useRef } from 'react';
 import { Heart, ShoppingBag, Trash2, X } from 'lucide-react';
 import productsData from '../../data/products.json';
 import { formatINR, getDiscountPercentage } from '../../utils/currency';
+import { resolveProductVariant } from '../../utils/productVariants';
 import { useWishlist } from '../../context/WishlistContext';
 import { useToast } from '../../context/ToastContext';
+import { useStorefront } from '../../context/StorefrontContext';
 
 export default function WishlistDrawer({ isOpen, onClose, onSelectProductForBag }) {
   const { wishlistIds, removeFromWishlist } = useWishlist();
   const { showToast } = useToast();
+  const { selectedVariantsByProduct } = useStorefront();
   const closeBtnRef = useRef(null);
 
   useEffect(() => {
@@ -106,18 +109,26 @@ export default function WishlistDrawer({ isOpen, onClose, onSelectProductForBag 
             <ul className="space-y-3.5" aria-label="Wishlisted diecast models">
               {savedProducts.map((product) => {
                 const discount = getDiscountPercentage(product.mrp, product.price);
+                const activeVariant = resolveProductVariant(
+                  product,
+                  selectedVariantsByProduct[product.id]
+                );
                 return (
                   <li
                     key={product.id}
                     className="flex gap-3.5 p-3 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-warm-bg)]/45"
                   >
-                    <div className="w-24 aspect-[4/3] shrink-0 rounded-[4px] overflow-hidden bg-[#E5E3E0] border border-[var(--color-border)]">
+                    <button
+                      type="button"
+                      onClick={() => handleMoveToBag(product)}
+                      className="w-24 aspect-[4/3] shrink-0 rounded-[4px] overflow-hidden bg-[#E5E3E0] border border-[var(--color-border)] cursor-pointer"
+                    >
                       <img
-                        src={product.image}
+                        src={activeVariant?.image || product.image}
                         alt={`${product.name} 1:64 diecast model`}
                         className="w-full h-full object-cover"
                       />
-                    </div>
+                    </button>
                     <div className="flex-1 min-w-0 flex flex-col">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">

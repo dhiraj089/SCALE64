@@ -15,12 +15,15 @@ import {
   SORT_OPTIONS,
   sortProducts,
 } from '../utils/productFilters';
+import { getPublishedProducts } from '../utils/productVariants';
 
 const PAIR_IDS = ['mercedes-benz-300-sl-gullwing', 'ferrari-f40'];
 
 export default function ProductListing() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isPairModalOpen, setIsPairModalOpen] = useState(false);
+
+  const publishedProducts = useMemo(() => getPublishedProducts(productsData), []);
 
   const {
     searchQuery,
@@ -43,15 +46,15 @@ export default function ProductListing() {
     setVariantModalProduct,
   } = useStorefront();
 
-  const facets = useMemo(() => getFilterFacets(productsData), []);
+  const facets = useMemo(() => getFilterFacets(publishedProducts), [publishedProducts]);
 
   const pairProducts = useMemo(
-    () => PAIR_IDS.map((id) => productsData.find((p) => p.id === id)).filter(Boolean),
-    []
+    () => PAIR_IDS.map((id) => publishedProducts.find((p) => p.id === id)).filter(Boolean),
+    [publishedProducts]
   );
 
   const visibleProducts = useMemo(() => {
-    const filtered = filterProducts(productsData, {
+    const filtered = filterProducts(publishedProducts, {
       searchQuery,
       activeCategory,
       navCollection,
@@ -62,6 +65,7 @@ export default function ProductListing() {
     });
     return sortProducts(filtered, sortBy);
   }, [
+    publishedProducts,
     searchQuery,
     activeCategory,
     navCollection,
@@ -277,13 +281,13 @@ export default function ProductListing() {
             </div>
             <p className="text-xs text-[var(--color-text-secondary)]" aria-live="polite">
               Showing <strong className="text-[var(--color-primary-navy)]">{visibleProducts.length}</strong> of{' '}
-              {productsData.length} models
+              {publishedProducts.length} models
             </p>
           </div>
         )}
 
         {/* Product Grid or Empty State */}
-        {!productsData.length ? (
+        {!publishedProducts.length ? (
           <div className="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {Array.from({ length: 8 }).map((_, index) => (
               <ProductCardSkeleton key={index} />

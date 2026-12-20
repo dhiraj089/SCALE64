@@ -13,6 +13,15 @@ export function StorefrontProvider({ children }) {
   const [selectedColors, setSelectedColors] = useState([]);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [variantModalProduct, setVariantModalProduct] = useState(null);
+  const [selectedVariantsByProduct, setSelectedVariantsByProduct] = useState({});
+
+  const setSelectedVariantForProduct = useCallback((productId, variantId) => {
+    if (!productId || !variantId) return;
+    setSelectedVariantsByProduct((prev) => {
+      if (prev[productId] === variantId) return prev;
+      return { ...prev, [productId]: variantId };
+    });
+  }, []);
 
   const selectNavCollection = useCallback((mode) => {
     setNavCollection(mode);
@@ -77,6 +86,8 @@ export function StorefrontProvider({ children }) {
       setIsWishlistOpen,
       variantModalProduct,
       setVariantModalProduct,
+      selectedVariantsByProduct,
+      setSelectedVariantForProduct,
     }),
     [
       searchQuery,
@@ -93,6 +104,8 @@ export function StorefrontProvider({ children }) {
       resetAllFilters,
       isWishlistOpen,
       variantModalProduct,
+      selectedVariantsByProduct,
+      setSelectedVariantForProduct,
     ]
   );
 

@@ -6,12 +6,41 @@
     "category": "JDM",
     "vehicleManufacturer": "Nissan",
     "scale": "1:64",
-    "image": "/images/products/nissan-skyline-gtr-r34.jpg",
+    "published": true,
+    "image": "/images/products/nissan-skyline-gtr-r34/bayside-blue.webp",
     "variants": [
-      { "name": "Bayside Blue", "hex": "#1B4F9C", "colorFamily": "Blue" },
-      { "name": "Midnight Purple II", "hex": "#3B1E54", "colorFamily": "Purple" },
-      { "name": "Millennium Jade", "hex": "#7D8B7B", "colorFamily": "Green" },
-      { "name": "Pearl White", "hex": "#F1F0EC", "colorFamily": "White" }
+      {
+        "id": "bayside-blue",
+        "name": "Bayside Blue",
+        "hex": "#1B4F9C",
+        "colorFamily": "Blue",
+        "image": "/images/products/nissan-skyline-gtr-r34/bayside-blue.webp",
+        "stock": 5
+      },
+      {
+        "id": "midnight-purple",
+        "name": "Midnight Purple II",
+        "hex": "#3B1E54",
+        "colorFamily": "Purple",
+        "image": "/images/products/nissan-skyline-gtr-r34/midnight-purple.webp",
+        "stock": 4
+      },
+      {
+        "id": "millennium-jade",
+        "name": "Millennium Jade",
+        "hex": "#7D8B7B",
+        "colorFamily": "Green",
+        "image": "/images/products/nissan-skyline-gtr-r34/millennium-jade.webp",
+        "stock": 3
+      },
+      {
+        "id": "pearl-white",
+        "name": "Pearl White",
+        "hex": "#F1F0EC",
+        "colorFamily": "White",
+        "image": "/images/products/nissan-skyline-gtr-r34/pearl-white.webp",
+        "stock": 2
+      }
     ],
     "mrp": 1499,
     "price": 1199,
@@ -28,11 +57,33 @@
     "category": "Vintage",
     "vehicleManufacturer": "Jaguar",
     "scale": "1:64",
-    "image": "/images/products/jaguar-e-type-1961.jpg",
+    "published": true,
+    "image": "/images/products/jaguar-e-type-1961/british-racing-green.webp",
     "variants": [
-      { "name": "British Racing Green", "hex": "#1B4332", "colorFamily": "Green" },
-      { "name": "Carmen Red", "hex": "#9E1B22", "colorFamily": "Red" },
-      { "name": "Opalescent Silver Grey", "hex": "#9CA3AF", "colorFamily": "Silver" }
+      {
+        "id": "british-racing-green",
+        "name": "British Racing Green",
+        "hex": "#1B4332",
+        "colorFamily": "Green",
+        "image": "/images/products/jaguar-e-type-1961/british-racing-green.webp",
+        "stock": 4
+      },
+      {
+        "id": "carmen-red",
+        "name": "Carmen Red",
+        "hex": "#9E1B22",
+        "colorFamily": "Red",
+        "image": "/images/products/jaguar-e-type-1961/carmen-red.webp",
+        "stock": 3
+      },
+      {
+        "id": "opalescent-silver",
+        "name": "Opalescent Silver Grey",
+        "hex": "#9CA3AF",
+        "colorFamily": "Silver",
+        "image": "/images/products/jaguar-e-type-1961/opalescent-silver.webp",
+        "stock": 2
+      }
     ],
     "mrp": 1649,
     "price": 1299,
@@ -49,18 +100,39 @@
     "category": "Supercars",
     "vehicleManufacturer": "Porsche",
     "scale": "1:64",
-    "image": "/images/products/porsche-911-gt3-rs.jpg",
+    "published": true,
+    "image": "/images/products/porsche-911-gt3-rs/lizard-green.webp",
     "variants": [
-      { "name": "Ice White / Pyro Red Wheels", "hex": "#F4F4F2", "accentHex": "#C81016", "colorFamily": "White" },
-      { "name": "Guards Red", "hex": "#C81016", "colorFamily": "Red" },
-      { "name": "Lizard Green", "hex": "#6DB33F", "colorFamily": "Green" },
-      { "name": "GT Silver Metallic", "hex": "#B4B9C0", "colorFamily": "Silver" }
+      {
+        "id": "lizard-green",
+        "name": "Lizard Green",
+        "hex": "#6DB33F",
+        "colorFamily": "Green",
+        "image": "/images/products/porsche-911-gt3-rs/lizard-green.webp",
+        "stock": 4
+      },
+      {
+        "id": "gt-silver",
+        "name": "GT Silver Metallic",
+        "hex": "#B4B9C0",
+        "colorFamily": "Silver",
+        "image": "/images/products/porsche-911-gt3-rs/gt-silver.webp",
+        "stock": 4
+      },
+      {
+        "id": "shark-blue",
+        "name": "Shark Blue",
+        "hex": "#0284C7",
+        "colorFamily": "Blue",
+        "image": "/images/products/porsche-911-gt3-rs/shark-blue.webp",
+        "stock": 3
+      }
     ],
     "mrp": 1899,
     "price": 1499,
     "inStock": true,
     "stockCount": 11,
-    "description": "Track-focused 992 GT3 RS Weissach spec featuring swan-neck rear wing, hood aero vents, and motorsport-red forged wheels.",
+    "description": "Track-focused GT3 RS Weissach spec featuring swan-neck rear wing, hood aero vents, and motorsport forged alloy wheels.",
     "popularityRank": 3,
     "isMotorsport": true
   },
@@ -71,11 +143,27 @@
     "category": "Formula 1",
     "vehicleManufacturer": "Red Bull Racing",
     "scale": "1:64",
-    "image": "/images/products/red-bull-racing-rb19.jpg",
+    "published": true,
+    "image": "/images/products/red-bull-racing-rb19/verstappen-standard.webp",
     "variants": [
-      { "name": "#1 Verstappen — Standard Race Livery", "hex": "#1B264F", "accentHex": "#D91E2A", "colorFamily": "Blue" },
-      { "name": "#1 Verstappen — Miami GP Special Livery", "hex": "#1B264F", "accentHex": "#E84A9B", "colorFamily": "Blue" },
-      { "name": "#11 Perez — Standard Race Livery", "hex": "#14213D", "accentHex": "#F4B400", "colorFamily": "Blue" }
+      {
+        "id": "verstappen-standard",
+        "name": "#1 Verstappen — Standard Race Livery",
+        "hex": "#1B264F",
+        "accentHex": "#D91E2A",
+        "colorFamily": "Blue",
+        "image": "/images/products/red-bull-racing-rb19/verstappen-standard.webp",
+        "stock": 10
+      },
+      {
+        "id": "perez-standard",
+        "name": "#11 Perez — Standard Race Livery",
+        "hex": "#14213D",
+        "accentHex": "#F4B400",
+        "colorFamily": "Blue",
+        "image": "/images/products/red-bull-racing-rb19/perez-standard.webp",
+        "stock": 8
+      }
     ],
     "mrp": 1199,
     "price": 899,
@@ -92,17 +180,24 @@
     "category": "Vintage",
     "vehicleManufacturer": "Mercedes-Benz",
     "scale": "1:64",
-    "image": "/images/products/mercedes-benz-300-sl-gullwing.jpg",
+    "published": true,
+    "image": "/images/products/mercedes-benz-300-sl-gullwing/silver-metallic.webp",
     "variants": [
-      { "name": "Silver Metallic (Red Interior)", "hex": "#C0C5CE", "accentHex": "#A61C1C", "colorFamily": "Silver" },
-      { "name": "Fire Engine Red", "hex": "#B91C1C", "colorFamily": "Red" },
-      { "name": "Graphite Grey", "hex": "#4B5563", "colorFamily": "Grey" }
+      {
+        "id": "silver-metallic",
+        "name": "Silver Metallic (Red Interior)",
+        "hex": "#C0C5CE",
+        "accentHex": "#A61C1C",
+        "colorFamily": "Silver",
+        "image": "/images/products/mercedes-benz-300-sl-gullwing/silver-metallic.webp",
+        "stock": 7
+      }
     ],
     "mrp": 2499,
     "price": 1999,
     "inStock": true,
     "stockCount": 7,
-    "description": "Collector Series 01 icon featuring hinged gullwing doors, chrome grille star, red tartan-inspired cabin, and knock-off wheels.",
+    "description": "Collector Series 01 icon featuring classic gullwing silhouette, chrome grille star, red tartan-inspired cabin, and knock-off wheels.",
     "popularityRank": 5,
     "isMotorsport": false
   },
@@ -113,11 +208,33 @@
     "category": "Supercars",
     "vehicleManufacturer": "Ferrari",
     "scale": "1:64",
-    "image": "/images/products/ferrari-f40.jpg",
+    "published": true,
+    "image": "/images/products/ferrari-f40/rosso-corsa.webp",
     "variants": [
-      { "name": "Rosso Corsa", "hex": "#C81016", "colorFamily": "Red" },
-      { "name": "Giallo Modena", "hex": "#EAB308", "colorFamily": "Yellow" },
-      { "name": "Nero Daytona", "hex": "#18181B", "colorFamily": "Black" }
+      {
+        "id": "rosso-corsa",
+        "name": "Rosso Corsa",
+        "hex": "#C81016",
+        "colorFamily": "Red",
+        "image": "/images/products/ferrari-f40/rosso-corsa.webp",
+        "stock": 3
+      },
+      {
+        "id": "giallo-modena",
+        "name": "Giallo Modena",
+        "hex": "#EAB308",
+        "colorFamily": "Yellow",
+        "image": "/images/products/ferrari-f40/giallo-modena.webp",
+        "stock": 2
+      },
+      {
+        "id": "nero-daytona",
+        "name": "Nero Daytona",
+        "hex": "#18181B",
+        "colorFamily": "Black",
+        "image": "/images/products/ferrari-f40/nero-daytona.webp",
+        "stock": 1
+      }
     ],
     "mrp": 2799,
     "price": 2249,
@@ -134,17 +251,39 @@
     "category": "JDM",
     "vehicleManufacturer": "Toyota",
     "scale": "1:64",
-    "image": "/images/products/toyota-supra-mk4.jpg",
+    "published": true,
+    "image": "/images/products/toyota-supra-mk4/renaissance-red.webp",
     "variants": [
-      { "name": "Renaissance Red", "hex": "#C1121F", "colorFamily": "Red" },
-      { "name": "Super White II", "hex": "#F3F4F6", "colorFamily": "White" },
-      { "name": "Baltic Blue", "hex": "#1D4ED8", "colorFamily": "Blue" }
+      {
+        "id": "renaissance-red",
+        "name": "Renaissance Red",
+        "hex": "#C1121F",
+        "colorFamily": "Red",
+        "image": "/images/products/toyota-supra-mk4/renaissance-red.webp",
+        "stock": 5
+      },
+      {
+        "id": "super-white",
+        "name": "Super White II",
+        "hex": "#F3F4F6",
+        "colorFamily": "White",
+        "image": "/images/products/toyota-supra-mk4/super-white.webp",
+        "stock": 4
+      },
+      {
+        "id": "baltic-blue",
+        "name": "Baltic Blue",
+        "hex": "#1D4ED8",
+        "colorFamily": "Blue",
+        "image": "/images/products/toyota-supra-mk4/baltic-blue.webp",
+        "stock": 3
+      }
     ],
     "mrp": 1399,
     "price": 1099,
     "inStock": true,
     "stockCount": 12,
-    "description": "1995 A80 RZ twin-turbo coupe with factory hoop wing, clear multi-lens headlamps, and bronze six-spoke wheels.",
+    "description": "1995 A80 RZ twin-turbo coupe with factory hoop wing, clear multi-lens headlamps, and classic alloy wheels.",
     "popularityRank": 7,
     "isMotorsport": false
   },
@@ -155,11 +294,33 @@
     "category": "Supercars",
     "vehicleManufacturer": "Lamborghini",
     "scale": "1:64",
-    "image": "/images/products/lamborghini-aventador-svj.jpg",
+    "published": true,
+    "image": "/images/products/lamborghini-aventador-svj/verde-alceo.webp",
     "variants": [
-      { "name": "Verde Alceo", "hex": "#4D7C0F", "colorFamily": "Green" },
-      { "name": "Giallo Orion", "hex": "#FACC15", "colorFamily": "Yellow" },
-      { "name": "Blu Nila", "hex": "#2563EB", "colorFamily": "Blue" }
+      {
+        "id": "verde-alceo",
+        "name": "Verde Alceo",
+        "hex": "#4D7C0F",
+        "colorFamily": "Green",
+        "image": "/images/products/lamborghini-aventador-svj/verde-alceo.webp",
+        "stock": 4
+      },
+      {
+        "id": "giallo-orion",
+        "name": "Giallo Orion",
+        "hex": "#FACC15",
+        "colorFamily": "Yellow",
+        "image": "/images/products/lamborghini-aventador-svj/giallo-orion.webp",
+        "stock": 3
+      },
+      {
+        "id": "blu-nila",
+        "name": "Blu Nila",
+        "hex": "#2563EB",
+        "colorFamily": "Blue",
+        "image": "/images/products/lamborghini-aventador-svj/blu-nila.webp",
+        "stock": 3
+      }
     ],
     "mrp": 2199,
     "price": 1749,
@@ -176,11 +337,26 @@
     "category": "Formula 1",
     "vehicleManufacturer": "Ferrari",
     "scale": "1:64",
-    "image": "/images/products/ferrari-sf-23.jpg",
+    "published": true,
+    "image": "/images/products/ferrari-sf-23/leclerc-standard.webp",
     "variants": [
-      { "name": "#16 Leclerc — Standard Rosso Scuderia", "hex": "#DC2626", "colorFamily": "Red" },
-      { "name": "#16 Leclerc — Monza Heritage Livery", "hex": "#DC2626", "accentHex": "#FACC15", "colorFamily": "Red" },
-      { "name": "#55 Sainz — Singapore GP Winner Spec", "hex": "#B91C1C", "colorFamily": "Red" }
+      {
+        "id": "leclerc-standard",
+        "name": "#16 Leclerc — Standard Rosso Scuderia",
+        "hex": "#DC2626",
+        "colorFamily": "Red",
+        "image": "/images/products/ferrari-sf-23/leclerc-standard.webp",
+        "stock": 9
+      },
+      {
+        "id": "sainz-singapore",
+        "name": "#55 Sainz — Monza Heritage Spec",
+        "hex": "#B91C1C",
+        "accentHex": "#FACC15",
+        "colorFamily": "Red",
+        "image": "/images/products/ferrari-sf-23/sainz-singapore.webp",
+        "stock": 7
+      }
     ],
     "mrp": 1149,
     "price": 849,
@@ -197,11 +373,35 @@
     "category": "Hypercars",
     "vehicleManufacturer": "Bugatti",
     "scale": "1:64",
-    "image": "/images/products/bugatti-chiron.jpg",
+    "published": true,
+    "image": "/images/products/bugatti-chiron/french-racing-blue.webp",
     "variants": [
-      { "name": "French Racing Blue / Nocturne", "hex": "#1E40AF", "accentHex": "#111827", "colorFamily": "Blue" },
-      { "name": "Argent / Italian Red", "hex": "#D1D5DB", "accentHex": "#B91C1C", "colorFamily": "Silver" },
-      { "name": "Jet Black / Copper", "hex": "#18181B", "accentHex": "#B45309", "colorFamily": "Black" }
+      {
+        "id": "french-racing-blue",
+        "name": "French Racing Blue / Nocturne",
+        "hex": "#1E40AF",
+        "accentHex": "#111827",
+        "colorFamily": "Blue",
+        "image": "/images/products/bugatti-chiron/french-racing-blue.webp",
+        "stock": 2
+      },
+      {
+        "id": "glacier-white",
+        "name": "Glacier White",
+        "hex": "#F8FAFC",
+        "colorFamily": "White",
+        "image": "/images/products/bugatti-chiron/glacier-white.webp",
+        "stock": 2
+      },
+      {
+        "id": "nocturne-red",
+        "name": "Nocturne / Italian Red",
+        "hex": "#18181B",
+        "accentHex": "#B91C1C",
+        "colorFamily": "Black",
+        "image": "/images/products/bugatti-chiron/nocturne-red.webp",
+        "stock": 1
+      }
     ],
     "mrp": 3999,
     "price": 3299,
@@ -218,11 +418,26 @@
     "category": "Vintage",
     "vehicleManufacturer": "Ford",
     "scale": "1:64",
-    "image": "/images/products/ford-mustang-1967.jpg",
+    "published": true,
+    "image": "/images/products/ford-mustang-1967/highland-green.webp",
     "variants": [
-      { "name": "Highland Green", "hex": "#1F4236", "colorFamily": "Green" },
-      { "name": "Candyapple Red", "hex": "#B91C1C", "colorFamily": "Red" },
-      { "name": "Wimbledon White", "hex": "#F3F2EE", "colorFamily": "White" }
+      {
+        "id": "highland-green",
+        "name": "Highland Green",
+        "hex": "#4A6741",
+        "colorFamily": "Green",
+        "image": "/images/products/ford-mustang-1967/highland-green.webp",
+        "stock": 8
+      },
+      {
+        "id": "wimbledon-white",
+        "name": "Wimbledon White / Racing Stripes",
+        "hex": "#F3F2EE",
+        "accentHex": "#1D4ED8",
+        "colorFamily": "White",
+        "image": "/images/products/ford-mustang-1967/wimbledon-white.webp",
+        "stock": 7
+      }
     ],
     "mrp": 999,
     "price": 749,
@@ -239,17 +454,39 @@
     "category": "JDM",
     "vehicleManufacturer": "Mazda",
     "scale": "1:64",
-    "image": "/images/products/mazda-rx7-fd.jpg",
+    "published": true,
+    "image": "/images/products/mazda-rx7-fd/innocent-blue.webp",
     "variants": [
-      { "name": "Competition Yellow Mica", "hex": "#EAB308", "colorFamily": "Yellow" },
-      { "name": "Vintage Red", "hex": "#C81016", "colorFamily": "Red" },
-      { "name": "Innocent Blue Mica", "hex": "#1D4ED8", "colorFamily": "Blue" }
+      {
+        "id": "innocent-blue",
+        "name": "Innocent Blue Mica",
+        "hex": "#1D4ED8",
+        "colorFamily": "Blue",
+        "image": "/images/products/mazda-rx7-fd/innocent-blue.webp",
+        "stock": 5
+      },
+      {
+        "id": "vintage-red",
+        "name": "Vintage Red",
+        "hex": "#C81016",
+        "colorFamily": "Red",
+        "image": "/images/products/mazda-rx7-fd/vintage-red.webp",
+        "stock": 4
+      },
+      {
+        "id": "competition-yellow",
+        "name": "Competition Yellow Mica",
+        "hex": "#EAB308",
+        "colorFamily": "Yellow",
+        "image": "/images/products/mazda-rx7-fd/competition-yellow.webp",
+        "stock": 4
+      }
     ],
     "mrp": 1249,
     "price": 949,
     "inStock": true,
     "stockCount": 13,
-    "description": "FD3S Spirit R rotary coupe featuring sleek pop-up headlight contour, gunmetal BBS-style mesh wheels, and red brake calipers.",
+    "description": "FD3S Spirit R rotary coupe featuring sleek pop-up headlight contour, gunmetal mesh wheels, and sculpted aero rear wing.",
     "popularityRank": 12,
     "isMotorsport": false
   },
@@ -260,11 +497,34 @@
     "category": "Hypercars",
     "vehicleManufacturer": "McLaren",
     "scale": "1:64",
-    "image": "/images/products/mclaren-p1.jpg",
+    "published": true,
+    "image": "/images/products/mclaren-p1/volcano-yellow.webp",
     "variants": [
-      { "name": "Volcano Orange", "hex": "#EA580C", "colorFamily": "Orange" },
-      { "name": "Volcano Yellow", "hex": "#EAB308", "colorFamily": "Yellow" },
-      { "name": "Satin Stealth Carbon", "hex": "#27272A", "colorFamily": "Black" }
+      {
+        "id": "volcano-yellow",
+        "name": "Volcano Yellow",
+        "hex": "#EAB308",
+        "colorFamily": "Yellow",
+        "image": "/images/products/mclaren-p1/volcano-yellow.webp",
+        "stock": 2
+      },
+      {
+        "id": "satin-stealth-carbon",
+        "name": "Satin Stealth Carbon",
+        "hex": "#27272A",
+        "colorFamily": "Black",
+        "image": "/images/products/mclaren-p1/satin-stealth-carbon.webp",
+        "stock": 1
+      },
+      {
+        "id": "gtr-yellow-green",
+        "name": "Harrods Yellow / Green GTR",
+        "hex": "#FACC15",
+        "accentHex": "#166534",
+        "colorFamily": "Yellow",
+        "image": "/images/products/mclaren-p1/gtr-yellow-green.webp",
+        "stock": 1
+      }
     ],
     "mrp": 4499,
     "price": 3799,
@@ -281,11 +541,27 @@
     "category": "Formula 1",
     "vehicleManufacturer": "Mercedes-AMG",
     "scale": "1:64",
-    "image": "/images/products/mercedes-w14.jpg",
+    "published": true,
+    "image": "/images/products/mercedes-w14/russell-carbon.webp",
     "variants": [
-      { "name": "#44 Hamilton — Carbon Black Livery", "hex": "#18181B", "accentHex": "#00D2BE", "colorFamily": "Black" },
-      { "name": "#63 Russell — Carbon Black Livery", "hex": "#18181B", "accentHex": "#38BDF8", "colorFamily": "Black" },
-      { "name": "#44 Hamilton — Silverstone Spec", "hex": "#27272A", "accentHex": "#D9F99D", "colorFamily": "Black" }
+      {
+        "id": "russell-carbon",
+        "name": "#63 Russell — Carbon Black / Petronas Teal",
+        "hex": "#18181B",
+        "accentHex": "#00D2BE",
+        "colorFamily": "Black",
+        "image": "/images/products/mercedes-w14/russell-carbon.webp",
+        "stock": 4
+      },
+      {
+        "id": "hamilton-silverstone",
+        "name": "#44 Hamilton — Silverstone Neon Spec",
+        "hex": "#27272A",
+        "accentHex": "#D9F99D",
+        "colorFamily": "Black",
+        "image": "/images/products/mercedes-w14/hamilton-silverstone.webp",
+        "stock": 4
+      }
     ],
     "mrp": 2599,
     "price": 2149,
@@ -302,11 +578,25 @@
     "category": "JDM",
     "vehicleManufacturer": "Honda",
     "scale": "1:64",
-    "image": "/images/products/honda-nsx-1990.jpg",
+    "published": true,
+    "image": "/images/products/honda-nsx-1990/formula-red.webp",
     "variants": [
-      { "name": "Formula Red", "hex": "#C81016", "colorFamily": "Red" },
-      { "name": "Championship White", "hex": "#F5F5F0", "colorFamily": "White" },
-      { "name": "Berlina Black", "hex": "#18181B", "colorFamily": "Black" }
+      {
+        "id": "formula-red",
+        "name": "Formula Red",
+        "hex": "#C81016",
+        "colorFamily": "Red",
+        "image": "/images/products/honda-nsx-1990/formula-red.webp",
+        "stock": 4
+      },
+      {
+        "id": "championship-white",
+        "name": "Championship White",
+        "hex": "#F5F5F0",
+        "colorFamily": "White",
+        "image": "/images/products/honda-nsx-1990/championship-white.webp",
+        "stock": 3
+      }
     ],
     "mrp": 2299,
     "price": 1849,
@@ -323,11 +613,26 @@
     "category": "Hypercars",
     "vehicleManufacturer": "Koenigsegg",
     "scale": "1:64",
-    "image": "/images/products/koenigsegg-jesko.jpg",
+    "published": true,
+    "image": "/images/products/koenigsegg-jesko/exposed-carbon.webp",
     "variants": [
-      { "name": "Tang Orange Pearl", "hex": "#F97316", "colorFamily": "Orange" },
-      { "name": "Crystal White / Carbon", "hex": "#F8FAFC", "colorFamily": "White" },
-      { "name": "Exposed Carbon / Gold", "hex": "#1F2937", "accentHex": "#D97706", "colorFamily": "Black" }
+      {
+        "id": "exposed-carbon",
+        "name": "Exposed Carbon / Tang Accents",
+        "hex": "#1F2937",
+        "accentHex": "#F97316",
+        "colorFamily": "Black",
+        "image": "/images/products/koenigsegg-jesko/exposed-carbon.webp",
+        "stock": 2
+      },
+      {
+        "id": "graphite-silver",
+        "name": "Graphite Silver Attack",
+        "hex": "#6B7280",
+        "colorFamily": "Silver",
+        "image": "/images/products/koenigsegg-jesko/graphite-silver.webp",
+        "stock": 1
+      }
     ],
     "mrp": 4999,
     "price": 4399,
@@ -344,17 +649,31 @@
     "category": "Muscle Cars",
     "vehicleManufacturer": "Dodge",
     "scale": "1:64",
-    "image": "/images/products/dodge-challenger-srt.jpg",
+    "published": true,
+    "image": "/images/products/dodge-challenger-srt/torred.webp",
     "variants": [
-      { "name": "Plum Crazy Purple", "hex": "#581C87", "colorFamily": "Purple" },
-      { "name": "TorRed", "hex": "#DC2626", "colorFamily": "Red" },
-      { "name": "Pitch Black", "hex": "#18181B", "colorFamily": "Black" }
+      {
+        "id": "torred",
+        "name": "TorRed",
+        "hex": "#DC2626",
+        "colorFamily": "Red",
+        "image": "/images/products/dodge-challenger-srt/torred.webp",
+        "stock": 10
+      },
+      {
+        "id": "pitch-black",
+        "name": "Pitch Black",
+        "hex": "#18181B",
+        "colorFamily": "Black",
+        "image": "/images/products/dodge-challenger-srt/pitch-black.webp",
+        "stock": 9
+      }
     ],
     "mrp": 899,
     "price": 699,
     "inStock": true,
     "stockCount": 19,
-    "description": "SRT Hellcat Widebody finished in heritage Plum Crazy Purple with dual-snorkel hood scoop, flared arches, and matte black wheels.",
+    "description": "SRT Hellcat Widebody muscle coupe with aggressive hood scoop, flared wheel arches, and matte black performance wheels.",
     "popularityRank": 17,
     "isMotorsport": false
   },
@@ -365,11 +684,33 @@
     "category": "Vintage",
     "vehicleManufacturer": "Porsche",
     "scale": "1:64",
-    "image": "/images/products/porsche-356-speedster.jpg",
+    "published": true,
+    "image": "/images/products/porsche-356-speedster/aquamarine-blue.webp",
     "variants": [
-      { "name": "Ivory Cream", "hex": "#EFE9DC", "colorFamily": "White" },
-      { "name": "Aquamarine Blue", "hex": "#2B6CB0", "colorFamily": "Blue" },
-      { "name": "Silver Metallic", "hex": "#C0C5CE", "colorFamily": "Silver" }
+      {
+        "id": "aquamarine-blue",
+        "name": "Aquamarine Blue",
+        "hex": "#2B6CB0",
+        "colorFamily": "Blue",
+        "image": "/images/products/porsche-356-speedster/aquamarine-blue.webp",
+        "stock": 4
+      },
+      {
+        "id": "carmen-red",
+        "name": "Carmen Red",
+        "hex": "#9E1B22",
+        "colorFamily": "Red",
+        "image": "/images/products/porsche-356-speedster/carmen-red.webp",
+        "stock": 3
+      },
+      {
+        "id": "silver-metallic",
+        "name": "Silver Metallic",
+        "hex": "#C0C5CE",
+        "colorFamily": "Silver",
+        "image": "/images/products/porsche-356-speedster/silver-metallic.webp",
+        "stock": 3
+      }
     ],
     "mrp": 1349,
     "price": 999,
@@ -386,11 +727,36 @@
     "category": "Muscle Cars",
     "vehicleManufacturer": "Chevrolet",
     "scale": "1:64",
-    "image": "/images/products/chevrolet-camaro-zl1.jpg",
+    "published": true,
+    "image": "/images/products/chevrolet-camaro-zl1/red-hot.webp",
     "variants": [
-      { "name": "Summit White / Satin Black Hood", "hex": "#F3F4F6", "accentHex": "#18181B", "colorFamily": "White" },
-      { "name": "Rapid Blue", "hex": "#0284C7", "colorFamily": "Blue" },
-      { "name": "Red Hot", "hex": "#DC2626", "colorFamily": "Red" }
+      {
+        "id": "red-hot",
+        "name": "Red Hot / Satin Black Hood",
+        "hex": "#DC2626",
+        "accentHex": "#18181B",
+        "colorFamily": "Red",
+        "image": "/images/products/chevrolet-camaro-zl1/red-hot.webp",
+        "stock": 6
+      },
+      {
+        "id": "rapid-blue",
+        "name": "Rapid Blue / Satin Black Hood",
+        "hex": "#0284C7",
+        "accentHex": "#18181B",
+        "colorFamily": "Blue",
+        "image": "/images/products/chevrolet-camaro-zl1/rapid-blue.webp",
+        "stock": 4
+      },
+      {
+        "id": "rally-yellow",
+        "name": "Rally Yellow / Satin Black Hood",
+        "hex": "#EAB308",
+        "accentHex": "#18181B",
+        "colorFamily": "Yellow",
+        "image": "/images/products/chevrolet-camaro-zl1/rally-yellow.webp",
+        "stock": 4
+      }
     ],
     "mrp": 1099,
     "price": 799,
@@ -407,11 +773,27 @@
     "category": "Muscle Cars",
     "vehicleManufacturer": "Shelby",
     "scale": "1:64",
-    "image": "/images/products/shelby-gt500.jpg",
+    "published": true,
+    "image": "/images/products/shelby-gt500/kona-blue-black.webp",
     "variants": [
-      { "name": "Wimbledon White / Guardsman Blue Stripes", "hex": "#F5F4EF", "accentHex": "#1D4ED8", "colorFamily": "White" },
-      { "name": "Kona Blue / White Stripes", "hex": "#1E3A8A", "accentHex": "#F8FAFC", "colorFamily": "Blue" },
-      { "name": "Grabber Lime", "hex": "#65A30D", "colorFamily": "Green" }
+      {
+        "id": "kona-blue-black",
+        "name": "Kona Blue / Black Stripes",
+        "hex": "#2563EB",
+        "accentHex": "#18181B",
+        "colorFamily": "Blue",
+        "image": "/images/products/shelby-gt500/kona-blue-black.webp",
+        "stock": 11
+      },
+      {
+        "id": "deep-impact-blue-white",
+        "name": "Deep Impact Blue / White Stripes",
+        "hex": "#1E3A8A",
+        "accentHex": "#F8FAFC",
+        "colorFamily": "Blue",
+        "image": "/images/products/shelby-gt500/deep-impact-blue-white.webp",
+        "stock": 10
+      }
     ],
     "mrp": 799,
     "price": 599,
