@@ -103,6 +103,11 @@ export function CartProvider({ children }) {
     readStorage(STORAGE_KEYS.LAST_ORDER, null)
   );
 
+  const itemsRef = useRef(items);
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
+
   const appliedCouponRef = useRef(appliedCouponCode);
   useEffect(() => {
     appliedCouponRef.current = appliedCouponCode;
@@ -205,86 +210,85 @@ export function CartProvider({ children }) {
   const updateQuantity = useCallback(
     (cartKey, nextQty) => {
       if (nextQty < 1) return;
-      setItems((prev) => {
-        const nextItems = prev.map((item) => {
-          if (item.cartKey !== cartKey) return item;
-          const maxStock = item.maxStock || getVariantStock(item.productId, item.variantId);
-          return { ...item, maxStock, quantity: Math.max(1, Math.min(maxStock, nextQty)) };
-        });
-        revalidateCouponForItems(nextItems);
-        return nextItems;
+      const nextItems = itemsRef.current.map((item) => {
+        if (item.cartKey !== cartKey) return item;
+        const maxStock = item.maxStock || getVariantStock(item.productId, item.variantId);
+        return { ...item, maxStock, quantity: Math.max(1, Math.min(maxStock, nextQty)) };
       });
+      itemsRef.current = nextItems;
+      setItems(nextItems);
+      revalidateCouponForItems(nextItems);
     },
     [revalidateCouponForItems]
   );
 
   const updateItemVariant = useCallback(
     (cartKey, nextVariantId) => {
-      let mergeResult = { merged: false, capped: false, variantName: '' };
+      const prev = itemsRef.current;
+      const mergeResult = { merged: false, capped: false, variantName: '' };
 
-      setItems((prev) => {
-        const targetIndex = prev.findIndex((item) => item.cartKey === cartKey);
-        if (targetIndex === -1) return prev;
-        const target = prev[targetIndex];
+      const targetIndex = prev.findIndex((item) => item.cartKey === cartKey);
+      if (targetIndex === -1) return mergeResult;
+      const target = prev[targetIndex];
 
-        const product = getProductById(target.productId);
-        const nextVariant = resolveProductVariant(product, nextVariantId);
-        if (!nextVariant) return prev;
+      const product = getProductById(target.productId);
+      const nextVariant = resolveProductVariant(product, nextVariantId);
+      if (!nextVariant) return mergeResult;
 
-        const nextCartKey = `${target.productId}::${nextVariant.id}`;
-        if (nextCartKey === cartKey) return prev;
+      const nextCartKey = `${target.productId}::${nextVariant.id}`;
+      if (nextCartKey === cartKey) return mergeResult;
 
-        const nextMaxStock = getVariantStock(target.productId, nextVariant.id);
-        mergeResult.variantName = nextVariant.name;
+      const nextMaxStock = getVariantStock(target.productId, nextVariant.id);
+      mergeResult.variantName = nextVariant.name;
 
-        const existingTargetIdx = prev.findIndex((item) => item.cartKey === nextCartKey);
-        let nextItems;
+      const existingTargetIdx = prev.findIndex((item) => item.cartKey === nextCartKey);
+      let nextItems;
 
-        if (existingTargetIdx !== -1) {
-          mergeResult.merged = true;
-          const combined = prev[existingTargetIdx].quantity + target.quantity;
-          const clamped = Math.min(nextMaxStock, combined);
-          if (combined > nextMaxStock) {
-            mergeResult.capped = true;
-          }
+      if (existingTargetIdx !== -1) {
+        mergeResult.merged = true;
+        const combined = prev[existingTargetIdx].quantity + target.quantity;
+        const clamped = Math.min(nextMaxStock, combined);
+        if (combined > nextMaxStock) {
+          mergeResult.capped = true;
+        }
 
-          nextItems = prev
-            .filter((item) => item.cartKey !== cartKey)
-            .map((item) =>
-              item.cartKey === nextCartKey
-                ? {
-                    ...item,
-                    maxStock: nextMaxStock,
-                    image: nextVariant.image || product?.image || item.image,
-                    quantity: clamped,
-                  }
-                : item
-            );
-        } else {
-          const clampedQty = Math.min(nextMaxStock, target.quantity);
-          if (target.quantity > nextMaxStock) {
-            mergeResult.capped = true;
-          }
-
-          nextItems = prev.map((item, idx) =>
-            idx === targetIndex
+        nextItems = prev
+          .filter((item) => item.cartKey !== cartKey)
+          .map((item) =>
+            item.cartKey === nextCartKey
               ? {
-                  ...target,
-                  cartKey: nextCartKey,
-                  variantId: nextVariant.id,
-                  variantName: nextVariant.name,
-                  variantHex: nextVariant.hex,
-                  image: nextVariant.image || product?.image || target.image,
+                  ...item,
                   maxStock: nextMaxStock,
-                  quantity: clampedQty,
+                  image: nextVariant.image || product?.image || item.image,
+                  quantity: clamped,
                 }
               : item
           );
+      } else {
+        const clampedQty = Math.min(nextMaxStock, target.quantity);
+        if (target.quantity > nextMaxStock) {
+          mergeResult.capped = true;
         }
 
-        revalidateCouponForItems(nextItems);
-        return nextItems;
-      });
+        nextItems = prev.map((item, idx) =>
+          idx === targetIndex
+            ? {
+                ...target,
+                cartKey: nextCartKey,
+                variantId: nextVariant.id,
+                variantName: nextVariant.name,
+                variantHex: nextVariant.hex,
+                image: nextVariant.image || product?.image || target.image,
+                maxStock: nextMaxStock,
+                quantity: clampedQty,
+              }
+            : item
+        );
+      }
+
+      itemsRef.current = nextItems;
+      setItems(nextItems);
+      revalidateCouponForItems(nextItems);
 
       return mergeResult;
     },
@@ -293,11 +297,10 @@ export function CartProvider({ children }) {
 
   const removeFromCart = useCallback(
     (cartKey) => {
-      setItems((prev) => {
-        const nextItems = prev.filter((item) => item.cartKey !== cartKey);
-        revalidateCouponForItems(nextItems);
-        return nextItems;
-      });
+      const nextItems = itemsRef.current.filter((item) => item.cartKey !== cartKey);
+      itemsRef.current = nextItems;
+      setItems(nextItems);
+      revalidateCouponForItems(nextItems);
     },
     [revalidateCouponForItems]
   );

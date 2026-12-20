@@ -94,40 +94,18 @@ export default function AddressSection({
       className="bg-[var(--color-white)] border border-[var(--color-border)] rounded-lg p-4 sm:p-5"
     >
       {/* Header Row */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-start gap-2.5 min-w-0 flex-1">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2.5 min-w-0">
           <MapPin
-            className="w-5 h-5 text-[var(--color-primary-navy)] shrink-0 mt-0.5"
+            className="w-5 h-5 text-[var(--color-primary-navy)] shrink-0"
             aria-hidden="true"
           />
-          <div className="min-w-0">
-            <h2
-              id="delivery-address-heading"
-              className="font-[var(--font-sans)] text-base sm:text-lg font-bold text-[var(--color-primary-navy)] leading-snug"
-            >
-              Saved address
-            </h2>
-
-            {selectedAddress && mode === 'view' && (
-              <div className="mt-1.5 space-y-0.5">
-                <p className="text-sm sm:text-[15px] font-bold text-[var(--color-primary-navy)]">
-                  {selectedAddress.fullName}
-                  {selectedAddress.isDemo && (
-                    <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide bg-[var(--color-warm-bg)] border border-[var(--color-border)] text-[var(--color-text-secondary)]">
-                      Demo
-                    </span>
-                  )}
-                </p>
-                <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                  {selectedAddress.addressLine}
-                </p>
-                <p className="text-xs sm:text-sm text-[var(--color-text-secondary)]">
-                  {selectedAddress.city}, {selectedAddress.state} {selectedAddress.pincode} • +91{' '}
-                  {selectedAddress.phone}
-                </p>
-              </div>
-            )}
-          </div>
+          <h2
+            id="delivery-address-heading"
+            className="font-[var(--font-sans)] text-base sm:text-lg font-bold text-[var(--color-primary-navy)] leading-snug"
+          >
+            Saved address
+          </h2>
         </div>
 
         {/* Action Buttons */}
@@ -164,6 +142,27 @@ export default function AddressSection({
           </button>
         )}
       </div>
+
+      {/* Selected Address Details (full-width so mobile text never squeezes) */}
+      {selectedAddress && mode === 'view' && (
+        <div className="mt-2.5 pl-0 sm:pl-7 space-y-0.5">
+          <p className="text-sm sm:text-[15px] font-bold text-[var(--color-primary-navy)]">
+            {selectedAddress.fullName}
+            {selectedAddress.isDemo && (
+              <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide bg-[var(--color-warm-bg)] border border-[var(--color-border)] text-[var(--color-text-secondary)]">
+                Demo
+              </span>
+            )}
+          </p>
+          <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
+            {selectedAddress.addressLine}
+          </p>
+          <p className="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+            {selectedAddress.city}, {selectedAddress.state} {selectedAddress.pincode} • +91{' '}
+            {selectedAddress.phone}
+          </p>
+        </div>
+      )}
 
       {/* Saved Addresses List (Change mode) */}
       {mode === 'list' && (
