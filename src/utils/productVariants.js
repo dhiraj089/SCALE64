@@ -45,3 +45,11 @@ export function resolveVariantImage(productId, variantIdOrName, fallbackImage = 
   const variant = resolveProductVariant(product, variantIdOrName);
   return variant?.image || product.image || fallbackImage;
 }
+
+export function getVariantStock(productId, variantIdOrName) {
+  const product = getProductById(productId);
+  if (!product) return 10;
+  const variant = resolveProductVariant(product, variantIdOrName);
+  const stock = Number(variant?.stock ?? product.stockCount ?? 10);
+  return Number.isFinite(stock) && stock > 0 ? stock : 1;
+}

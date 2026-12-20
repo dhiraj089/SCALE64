@@ -1,10 +1,19 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { readStorage, STORAGE_KEYS, writeStorage } from '../utils/storage';
 import {
   getProductById,
+  getVariantStock,
   resolveProductVariant,
   resolveVariantImage,
 } from '../utils/productVariants';
+import {
+  calculateOrderPricing,
+  evaluateCoupon,
+  findCouponByCode,
+  normalizeCouponCode,
+} from '../utils/pricing';
+import { formatINR } from '../utils/currency';
+import { useToast } from './ToastContext';
 
 const CartContext = createContext(null);
 
@@ -25,6 +34,7 @@ function normalizeStoredCartItem(item) {
   const variantName = resolvedVariant?.name || item.variantName || 'Standard';
   const variantHex = resolvedVariant?.hex || item.variantHex || '#08172D';
   const image = resolveVariantImage(item.productId, variantId, item.image || '');
+  const maxStock = getVariantStock(item.productId, variantId);
   const cartKey = `${item.productId}::${variantId}`;
 
   return {
@@ -39,7 +49,8 @@ function normalizeStoredCartItem(item) {
     variantHex,
     price: product?.price ?? item.price,
     mrp: product?.mrp ?? item.mrp,
-    quantity: Math.max(1, Math.min(99, Number(item.quantity) || 1)),
+    maxStock,
+    quantity: Math.max(1, Math.min(maxStock, Number(item.quantity) || 1)),
   };
 }
 
@@ -55,7 +66,7 @@ function hydrateCartItems(saved) {
     if (existing) {
       mergedByKey.set(normalized.cartKey, {
         ...existing,
-        quantity: Math.min(99, existing.quantity + normalized.quantity),
+        quantity: Math.min(existing.maxStock, existing.quantity + normalized.quantity),
       });
     } else {
       mergedByKey.set(normalized.cartKey, normalized);
@@ -65,18 +76,82 @@ function hydrateCartItems(saved) {
   return Array.from(mergedByKey.values());
 }
 
+function computeSubtotal(cartItems) {
+  return cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+}
+
 export function CartProvider({ children }) {
+  const { showToast } = useToast();
+
   const [items, setItems] = useState(() => {
     const saved = readStorage(STORAGE_KEYS.CART, []);
     return hydrateCartItems(saved);
   });
 
+  const [appliedCouponCode, setAppliedCouponCode] = useState(() => {
+    const savedCode = readStorage(STORAGE_KEYS.COUPON, null);
+    if (!savedCode || typeof savedCode !== 'string') return null;
+    const normalized = normalizeCouponCode(savedCode);
+    const coupon = findCouponByCode(normalized);
+    if (!coupon) return null;
+    const initialItems = hydrateCartItems(readStorage(STORAGE_KEYS.CART, []));
+    const evaluation = evaluateCoupon(coupon, computeSubtotal(initialItems));
+    return evaluation.eligible ? coupon.code : null;
+  });
+
+  const [lastOrder, setLastOrder] = useState(() =>
+    readStorage(STORAGE_KEYS.LAST_ORDER, null)
+  );
+
+  const appliedCouponRef = useRef(appliedCouponCode);
+  useEffect(() => {
+    appliedCouponRef.current = appliedCouponCode;
+  }, [appliedCouponCode]);
+
   useEffect(() => {
     writeStorage(STORAGE_KEYS.CART, items);
   }, [items]);
 
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.COUPON, appliedCouponCode);
+  }, [appliedCouponCode]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.LAST_ORDER, lastOrder);
+  }, [lastOrder]);
+
+  const revalidateCouponForItems = useCallback(
+    (nextItems) => {
+      const currentCode = appliedCouponRef.current;
+      if (!currentCode) return;
+
+      const nextSubtotal = computeSubtotal(nextItems);
+      const coupon = findCouponByCode(currentCode);
+      const evaluation = evaluateCoupon(coupon, nextSubtotal);
+
+      if (!evaluation.eligible) {
+        setAppliedCouponCode(null);
+        if (nextSubtotal > 0) {
+          if (evaluation.reason === 'min_order' && coupon) {
+            showToast(
+              `Coupon ${coupon.code} removed — minimum order is ${formatINR(coupon.minOrder)}.`,
+              'info'
+            );
+          } else if (evaluation.message) {
+            showToast(evaluation.message, 'info');
+          }
+        }
+      }
+    },
+    [showToast]
+  );
+
+  const pricing = useMemo(
+    () => calculateOrderPricing(items, appliedCouponCode),
+    [items, appliedCouponCode]
+  );
+
   const addToCart = useCallback((product, variant, quantity = 1) => {
-    const safeQty = Math.max(1, Math.min(99, Number(quantity) || 1));
     const resolvedVariant = resolveProductVariant(
       product,
       variant?.id || variant?.name
@@ -85,6 +160,8 @@ export function CartProvider({ children }) {
     const variantName = resolvedVariant?.name || 'Standard';
     const variantHex = resolvedVariant?.hex || '#08172D';
     const variantImage = resolvedVariant?.image || product.image;
+    const maxStock = getVariantStock(product.id, variantId);
+    const safeQty = Math.max(1, Math.min(maxStock, Number(quantity) || 1));
     const cartKey = `${product.id}::${variantId}`;
 
     setItems((prev) => {
@@ -97,7 +174,8 @@ export function CartProvider({ children }) {
                 image: variantImage,
                 variantName,
                 variantHex,
-                quantity: Math.min(99, item.quantity + safeQty),
+                maxStock,
+                quantity: Math.min(maxStock, item.quantity + safeQty),
               }
             : item
         );
@@ -117,99 +195,222 @@ export function CartProvider({ children }) {
           variantHex,
           price: product.price,
           mrp: product.mrp,
+          maxStock,
           quantity: safeQty,
         },
       ];
     });
   }, []);
 
-  const updateQuantity = useCallback((cartKey, nextQty) => {
-    if (nextQty <= 0) {
-      setItems((prev) => prev.filter((item) => item.cartKey !== cartKey));
-      return;
-    }
-    setItems((prev) =>
-      prev.map((item) =>
-        item.cartKey === cartKey ? { ...item, quantity: Math.min(99, nextQty) } : item
-      )
-    );
-  }, []);
+  const updateQuantity = useCallback(
+    (cartKey, nextQty) => {
+      if (nextQty < 1) return;
+      setItems((prev) => {
+        const nextItems = prev.map((item) => {
+          if (item.cartKey !== cartKey) return item;
+          const maxStock = item.maxStock || getVariantStock(item.productId, item.variantId);
+          return { ...item, maxStock, quantity: Math.max(1, Math.min(maxStock, nextQty)) };
+        });
+        revalidateCouponForItems(nextItems);
+        return nextItems;
+      });
+    },
+    [revalidateCouponForItems]
+  );
 
-  const updateItemVariant = useCallback((cartKey, nextVariantId) => {
+  const updateItemVariant = useCallback(
+    (cartKey, nextVariantId) => {
+      let mergeResult = { merged: false, capped: false, variantName: '' };
+
+      setItems((prev) => {
+        const targetIndex = prev.findIndex((item) => item.cartKey === cartKey);
+        if (targetIndex === -1) return prev;
+        const target = prev[targetIndex];
+
+        const product = getProductById(target.productId);
+        const nextVariant = resolveProductVariant(product, nextVariantId);
+        if (!nextVariant) return prev;
+
+        const nextCartKey = `${target.productId}::${nextVariant.id}`;
+        if (nextCartKey === cartKey) return prev;
+
+        const nextMaxStock = getVariantStock(target.productId, nextVariant.id);
+        mergeResult.variantName = nextVariant.name;
+
+        const existingTargetIdx = prev.findIndex((item) => item.cartKey === nextCartKey);
+        let nextItems;
+
+        if (existingTargetIdx !== -1) {
+          mergeResult.merged = true;
+          const combined = prev[existingTargetIdx].quantity + target.quantity;
+          const clamped = Math.min(nextMaxStock, combined);
+          if (combined > nextMaxStock) {
+            mergeResult.capped = true;
+          }
+
+          nextItems = prev
+            .filter((item) => item.cartKey !== cartKey)
+            .map((item) =>
+              item.cartKey === nextCartKey
+                ? {
+                    ...item,
+                    maxStock: nextMaxStock,
+                    image: nextVariant.image || product?.image || item.image,
+                    quantity: clamped,
+                  }
+                : item
+            );
+        } else {
+          const clampedQty = Math.min(nextMaxStock, target.quantity);
+          if (target.quantity > nextMaxStock) {
+            mergeResult.capped = true;
+          }
+
+          nextItems = prev.map((item, idx) =>
+            idx === targetIndex
+              ? {
+                  ...target,
+                  cartKey: nextCartKey,
+                  variantId: nextVariant.id,
+                  variantName: nextVariant.name,
+                  variantHex: nextVariant.hex,
+                  image: nextVariant.image || product?.image || target.image,
+                  maxStock: nextMaxStock,
+                  quantity: clampedQty,
+                }
+              : item
+          );
+        }
+
+        revalidateCouponForItems(nextItems);
+        return nextItems;
+      });
+
+      return mergeResult;
+    },
+    [revalidateCouponForItems]
+  );
+
+  const removeFromCart = useCallback(
+    (cartKey) => {
+      setItems((prev) => {
+        const nextItems = prev.filter((item) => item.cartKey !== cartKey);
+        revalidateCouponForItems(nextItems);
+        return nextItems;
+      });
+    },
+    [revalidateCouponForItems]
+  );
+
+  const restoreCartItem = useCallback((itemToRestore) => {
+    if (!itemToRestore?.productId) return;
+    const normalized = normalizeStoredCartItem(itemToRestore);
+    if (!normalized) return;
+
     setItems((prev) => {
-      const target = prev.find((item) => item.cartKey === cartKey);
-      if (!target) return prev;
-
-      const product = getProductById(target.productId);
-      const nextVariant = resolveProductVariant(product, nextVariantId);
-      if (!nextVariant) return prev;
-
-      const nextCartKey = `${target.productId}::${nextVariant.id}`;
-      if (nextCartKey === cartKey) return prev;
-
-      const withoutCurrent = prev.filter((item) => item.cartKey !== cartKey);
-      const existingTargetIdx = withoutCurrent.findIndex(
-        (item) => item.cartKey === nextCartKey
-      );
-
-      if (existingTargetIdx !== -1) {
-        return withoutCurrent.map((item, idx) =>
-          idx === existingTargetIdx
-            ? { ...item, quantity: Math.min(99, item.quantity + target.quantity) }
+      const existingIdx = prev.findIndex((item) => item.cartKey === normalized.cartKey);
+      if (existingIdx !== -1) {
+        return prev.map((item, idx) =>
+          idx === existingIdx
+            ? {
+                ...item,
+                quantity: Math.min(item.maxStock, item.quantity + normalized.quantity),
+              }
             : item
         );
       }
-
-      return [
-        ...withoutCurrent,
-        {
-          ...target,
-          cartKey: nextCartKey,
-          variantId: nextVariant.id,
-          variantName: nextVariant.name,
-          variantHex: nextVariant.hex,
-          image: nextVariant.image || product?.image || target.image,
-        },
-      ];
+      return [normalized, ...prev];
     });
   }, []);
 
-  const removeFromCart = useCallback((cartKey) => {
-    setItems((prev) => prev.filter((item) => item.cartKey !== cartKey));
+  const clearCart = useCallback(() => {
+    setItems([]);
+    setAppliedCouponCode(null);
   }, []);
 
-  const clearCart = useCallback(() => setItems([]), []);
+  const applyCoupon = useCallback(
+    (rawCode) => {
+      const normalized = normalizeCouponCode(rawCode);
+      if (!normalized) {
+        return {
+          ok: false,
+          reason: 'empty',
+          message: 'Please enter a coupon code.',
+        };
+      }
 
-  const totalItemCount = useMemo(
-    () => items.reduce((sum, item) => sum + item.quantity, 0),
-    [items]
+      const coupon = findCouponByCode(normalized);
+      const evaluation = evaluateCoupon(coupon, pricing.sellingSubtotal);
+
+      if (!evaluation.eligible) {
+        return {
+          ok: false,
+          reason: evaluation.reason,
+          message: evaluation.message,
+          remainingAmount: evaluation.remainingAmount,
+        };
+      }
+
+      setAppliedCouponCode(coupon.code);
+      return {
+        ok: true,
+        coupon,
+        discount: evaluation.discount,
+        message: evaluation.message,
+      };
+    },
+    [pricing.sellingSubtotal]
   );
 
-  const subtotal = useMemo(
-    () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
-    [items]
-  );
+  const removeCoupon = useCallback(() => {
+    setAppliedCouponCode(null);
+  }, []);
+
+  const completeOrder = useCallback((orderSnapshot) => {
+    const immutableSnapshot = JSON.parse(JSON.stringify(orderSnapshot));
+    setLastOrder(immutableSnapshot);
+    setItems([]);
+    setAppliedCouponCode(null);
+    return immutableSnapshot;
+  }, []);
+
+  const totalItemCount = pricing.itemCount;
+  const subtotal = pricing.sellingSubtotal;
 
   const value = useMemo(
     () => ({
       items,
       totalItemCount,
       subtotal,
+      pricing,
+      appliedCouponCode: pricing.appliedCoupon?.code || null,
+      appliedCoupon: pricing.appliedCoupon,
+      lastOrder,
       addToCart,
       updateQuantity,
       updateItemVariant,
       removeFromCart,
+      restoreCartItem,
       clearCart,
+      applyCoupon,
+      removeCoupon,
+      completeOrder,
     }),
     [
       items,
       totalItemCount,
       subtotal,
+      pricing,
+      lastOrder,
       addToCart,
       updateQuantity,
       updateItemVariant,
       removeFromCart,
+      restoreCartItem,
       clearCart,
+      applyCoupon,
+      removeCoupon,
+      completeOrder,
     ]
   );
 
