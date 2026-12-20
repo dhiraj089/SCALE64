@@ -1,5 +1,5 @@
-import { ALL_COUPONS, COUPONS } from '../data/coupons';
-import { formatINR } from './currency';
+import { ALL_COUPONS, COUPONS } from '../data/coupons.js';
+import { formatINR } from './currency.js';
 
 export const FREE_DELIVERY_THRESHOLD = 999; // Free when sellingSubtotal > 999
 export const STANDARD_DELIVERY_FEE = 49;
